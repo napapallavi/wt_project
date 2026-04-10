@@ -6,7 +6,7 @@ $username = "root";
 $password = "";
 $dbname = "classroom_management";
 
-// Create connection
+// Pinging the database to ensure connection (if needed, Docker handles standard waits)
 $conn = new mysqli($host, $username, $password, $dbname);
 
 // Check connection

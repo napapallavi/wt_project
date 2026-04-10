@@ -24,23 +24,49 @@ $display_role = ($role === 'cr') ? 'Class Representative' : ucfirst($role);
 
 <body>
     <div class="background-animation"></div>
-    <div class="container" style="max-width:1000px;">
-        <div class="dashboard" style="display:block;">
-            <div class="dashboard-header">
-                <h2>Dashboard</h2>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Classroom</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">Dashboard</a>
+                
+                <?php if ($role === 'admin'): ?>
+                    <a href="#" class="nav-item">Manage Users</a>
+                    <a href="#" class="nav-item">System Settings</a>
+                <?php endif; ?>
+                
+                <?php if ($role === 'cr'): ?>
+                    <a href="#" class="nav-item">Manage Classes</a>
+                    <a href="#" class="nav-item">Announcements</a>
+                <?php endif; ?>
+                
+                <?php if ($role === 'student'): ?>
+                    <a href="#" class="nav-item">My Classes</a>
+                    <a href="#" class="nav-item">Assignments</a>
+                <?php endif; ?>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
                 <div class="user-info">
                     <span class="role-badge">
                         <?php echo htmlspecialchars($display_role); ?>
                     </span>
-                    <a href="logout.php" class="secondary-btn" style="text-decoration:none;">Logout</a>
+                    <a href="logout.php" class="secondary-btn">Logout</a>
                 </div>
-            </div>
+            </header>
 
-            <div class="dashboard-content">
+            <!-- Dashboard Content -->
+            <div class="dashboard-content-area">
                 <div class="welcome-message">
-                    <h1>Welcome back,
-                        <?php echo htmlspecialchars($name); ?>!
-                    </h1>
+                    <h1>Welcome back, <?php echo htmlspecialchars($name); ?>!</h1>
                     <p>Access your classroom resources here.</p>
                 </div>
 
@@ -51,6 +77,7 @@ $display_role = ($role === 'cr') ? 'Class Representative' : ucfirst($role);
                             <div class="card">Manage Users</div>
                             <div class="card">System Settings</div>
                             <div class="card">Global Reports</div>
+                            <div class="card">Audit Logs</div>
                         </div>
                     </div>
                 <?php endif; ?>
@@ -59,6 +86,7 @@ $display_role = ($role === 'cr') ? 'Class Representative' : ucfirst($role);
                     <div class="role-block">
                         <h3>Class Representative Tools</h3>
                         <div class="card-grid">
+                            <div class="card" onclick="location.href='book_classroom.php'">Book Classroom</div>
                             <div class="card">Manage Classes</div>
                             <div class="card">Announcements</div>
                             <div class="card">Schedule Meetings</div>
@@ -73,11 +101,13 @@ $display_role = ($role === 'cr') ? 'Class Representative' : ucfirst($role);
                             <div class="card">My Classes</div>
                             <div class="card">Assignments</div>
                             <div class="card">Grades</div>
+                            <div class="card">Study Materials</div>
                         </div>
                     </div>
                 <?php endif; ?>
             </div>
-        </div>
+        </main>
+        
     </div>
 </body>
 

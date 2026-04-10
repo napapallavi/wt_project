@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Demo - Classroom Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Classroom</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">Dashboard</a>
+                <a href="#" class="nav-item">Manage Users</a>
+                <a href="#" class="nav-item">System Settings</a>
+                <a href="#" class="nav-item">Manage Classes</a>
+                <a href="#" class="nav-item">Announcements</a>
+                <a href="#" class="nav-item">My Classes</a>
+                <a href="#" class="nav-item">Assignments</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="user-info">
+                    <span class="role-badge">Demo User</span>
+                    <a href="login.html" class="secondary-btn">Logout</a>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content-area">
+                <div class="welcome-message">
+                    <h1>Welcome back, Demo User!</h1>
+                    <p>This is a static preview of the dashboard layout.</p>
+                </div>
+
+                <!-- Admin Card Block -->
+                <div class="role-block" style="margin-bottom: 2rem;">
+                    <h3>Admin Console</h3>
+                    <div class="card-grid">
+                        <div class="card">Manage Users</div>
+                        <div class="card">System Settings</div>
+                        <div class="card">Global Reports</div>
+                        <div class="card">Audit Logs</div>
+                    </div>
+                </div>
+
+                <!-- CR Card Block -->
+                <div class="role-block" style="margin-bottom: 2rem;">
+                    <h3>Class Representative Tools</h3>
+                    <div class="card-grid">
+                        <div class="card" onclick="location.href='book_classroom.php'">Book Classroom</div>
+                        <div class="card">Manage Classes</div>
+                        <div class="card">Announcements</div>
+                        <div class="card">Schedule Meetings</div>
+                    </div>
+                </div>
+
+                <!-- Student Card Block -->
+                <div class="role-block">
+                    <h3>Student Corner</h3>
+                    <div class="card-grid">
+                        <div class="card">My Classes</div>
+                        <div class="card">Assignments</div>
+                        <div class="card">Grades</div>
+                        <div class="card">Study Materials</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+    </div>
+</body>
+
+</html>
